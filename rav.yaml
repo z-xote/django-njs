@@ -1,0 +1,35 @@
+scripts:
+  # Django backend commands
+  runserver: |
+    source apps/api/venv/bin/activate && cd apps/api/src && python manage.py runserver 0.0.0.0:8000
+
+  migrate: |
+    source apps/api/venv/bin/activate && cd apps/api/src && python manage.py migrate
+
+  makemigrations: |
+    source apps/api/venv/bin/activate && cd apps/api/src && python manage.py makemigrations
+
+  createsuperuser: |
+    source apps/api/venv/bin/activate && cd apps/api/src && python manage.py createsuperuser
+
+  shell: |
+    source apps/api/venv/bin/activate && cd apps/api/src && python manage.py shell
+
+  collectstatic: |
+    source apps/api/venv/bin/activate && cd apps/api/src && python manage.py collectstatic --noinput
+
+  test: |
+    source apps/api/venv/bin/activate && cd apps/api/src && python manage.py test
+
+  # Dependency management
+  install: |
+    source apps/api/venv/bin/activate && pip install -r apps/api/requirements.txt
+
+  update: |
+    source apps/api/venv/bin/activate && pip install --upgrade {{package}}
+
+  freeze: |
+    source apps/api/venv/bin/activate && pip freeze > apps/api/requirements.txt
+
+  rebuild: |
+    rm -rf apps/api/venv && python3 -m venv apps/api/venv && source apps/api/venv/bin/activate && pip install -r apps/api/requirements.txt
